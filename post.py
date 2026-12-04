@@ -5,7 +5,7 @@ Every run:
   - finds today's (Hong Kong time) post in schedule.json whose time has passed
     and that is not yet in posted.json, publishes it via the Threads API,
     adds the first comment (with poll if any), and records it in posted.json.
-  - `--day N` posts that day right now (manual run), even if its time is "manual".
+  - `--id D01` posts that id right now (manual run), even if its time is "manual".
   - `--check` only verifies the token and prints the account + token expiry.
 
 Env: THREADS_TOKEN (long-lived user token), MEDIA_BASE_URL (public base URL of media/).
@@ -84,10 +84,12 @@ def post_entry(uid, p):
         cid = call("POST", f"{uid}/threads", media_type=kind,
                    **{("video_url" if kind == "VIDEO" else "image_url"): url}, **base)["id"]
     else:
+        if p.get("poll"):
+            base["poll_attachment"] = json.dumps({f"option_{k}": v for k, v in zip("abcd", p["poll"])}, ensure_ascii=False)
         cid = call("POST", f"{uid}/threads", media_type="TEXT", **base)["id"]
     wait_ready(cid, "post")
     post_id = publish(uid, cid)
-    print(f"Posted day {p['day']}: {post_id}")
+    print(f"Posted {p['id']} ({p.get('type')}): {post_id}")
 
     reply_id = None
     if p.get("first_comment"):
@@ -106,17 +108,9 @@ def post_entry(uid, p):
             "posted_at": dt.datetime.now(HKT).isoformat(timespec="minutes")}
 
 
-def pick_variant(entries, quiz_live):
-    want = "A" if quiz_live else "B"
-    for e in entries:
-        if e.get("variant", want) == want:
-            return e
-    return entries[0]
-
-
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--day", type=int)
+    ap.add_argument("--id", help="post this id now, e.g. D01 or X03")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     if not TOKEN:
@@ -131,30 +125,41 @@ def main():
     sched = json.load(open(os.path.join(HERE, "schedule.json"), encoding="utf-8"))
     posted_path = os.path.join(HERE, "posted.json")
     posted = json.load(open(posted_path)) if os.path.exists(posted_path) else {}
+    want = "A" if sched.get("quiz_live") else "B"
+    posts = [p for p in sched["posts"] if p.get("variant", want) == want]
 
     now = dt.datetime.now(HKT)
-    if a.day:
-        cands = [p for p in sched["posts"] if p["day"] == a.day]
+    if a.id:
+        due = [p for p in sched["posts"] if p["id"] == a.id.upper()]
+        if not due:
+            raise SystemExit(f"No post with id {a.id}")
+        if due[0]["id"] in posted:
+            raise SystemExit(f"{a.id} already posted ({posted[due[0]['id']].get('permalink')}); refusing to post twice.")
     else:
-        today = now.date().isoformat()
-        cands = [p for p in sched["posts"] if p["date"] == today and p["time"] != "manual"
-                 and now.strftime("%H:%M") >= p["time"]]
-    if not cands:
+        today, hm = now.date().isoformat(), now.strftime("%H:%M")
+        due = [p for p in posts if p["date"] == today and p["time"] != "manual"
+               and hm >= p["time"] and p["id"] not in posted]
+        # extra (X..) posts are skipped if GitHub runs more than 3h late, so they never pile onto the evening post
+        late = lambda p: (now - dt.datetime.fromisoformat(f"{p['date']}T{p['time']}").replace(tzinfo=HKT)) > dt.timedelta(hours=3)
+        for p in [p for p in due if p["id"].startswith("X") and late(p)]:
+            print(f"Skipping {p['id']}: more than 3h late")
+        due = [p for p in due if not (p["id"].startswith("X") and late(p))]
+    if not due:
         print(f"Nothing due at {now:%Y-%m-%d %H:%M} HKT.")
         return
-    p = pick_variant(cands, sched.get("quiz_live", False))
-    key = str(p["day"])
-    if key in posted and not a.day:
-        print(f"Day {key} already posted: {posted[key].get('permalink')}")
-        return
-    if key in posted and a.day:
-        raise SystemExit(f"Day {key} already posted ({posted[key].get('permalink')}); refusing to post twice.")
-    if not MEDIA_BASE and p.get("media"):
-        raise SystemExit("MEDIA_BASE_URL is missing")
 
-    posted[key] = post_entry(uid, p)
-    with open(posted_path, "w") as f:
-        json.dump(posted, f, ensure_ascii=False, indent=2)
+    errors = []
+    for p in sorted(due, key=lambda p: p["time"]):
+        if p.get("media") and not MEDIA_BASE:
+            raise SystemExit("MEDIA_BASE_URL is missing")
+        try:
+            posted[p["id"]] = post_entry(uid, p) | {"type": p.get("type"), "date": p["date"]}
+        except SystemExit as e:
+            errors.append(f"{p['id']}: {e}")
+        with open(posted_path, "w") as f:
+            json.dump(posted, f, ensure_ascii=False, indent=2)
+    if errors:
+        raise SystemExit("Failed: " + " | ".join(errors))
 
 
 if __name__ == "__main__":

@@ -2,10 +2,13 @@ name: Threads daily post
 
 on:
   schedule:
-    # GitHub cron is UTC and can run late; each post id is only ever posted once.
-    - cron: "30,50 4 * * *"      # 12:30 / 12:50 HKT (extra test-the-water posts)
-    - cron: "20 5 * * *"         # 13:20 HKT backup
-    - cron: "0,30 12-15 * * *"   # 20:00–23:30 HKT (daily posts)
+    # GitHub cron is UTC and can run late; each post id is only ever posted once (posted.json).
+    # Public repo = Actions minutes are free. ~23 short runs/day (~700 min/month) even if made private stays under the 2,000 free minutes.
+    - cron: "*/10 4 * * *"          # 12:00–12:50 HKT every 10 min (lunch test posts)
+    - cron: "0 5 * * *"             # 13:00 HKT
+    - cron: "*/10 12,13 * * *"      # 20:00–21:50 HKT every 10 min (daily posts)
+    - cron: "0,30 14 * * *"         # 22:00 / 22:30 HKT backup
+    - cron: "0 15 * * *"            # 23:00 HKT last backup
   workflow_dispatch:
     inputs:
       id:

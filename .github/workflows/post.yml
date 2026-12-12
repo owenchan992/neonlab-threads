@@ -8,7 +8,8 @@ on:
     - cron: "0 5 * * *"             # 13:00 HKT
     - cron: "*/10 12,13 * * *"      # 20:00–21:50 HKT every 10 min (daily posts)
     - cron: "0,30 14 * * *"         # 22:00 / 22:30 HKT backup
-    - cron: "0 15 * * *"            # 23:00 HKT last backup
+    - cron: "0 15 * * *"            # 23:00 HKT backup
+    - cron: "0 16,18 * * *"         # 00:00 / 02:00 HKT late backups (GitHub cron often runs hours late)
   workflow_dispatch:
     inputs:
       id:
@@ -16,6 +17,10 @@ on:
         required: false
       check_only:
         description: "Only check the token"
+        type: boolean
+        default: false
+      list_only:
+        description: "Only list the account's recent posts"
         type: boolean
         default: false
 
@@ -39,7 +44,9 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/main/media
         run: |
-          if [ "${{ inputs.check_only }}" = "true" ]; then
+          if [ "${{ inputs.list_only }}" = "true" ]; then
+            python post.py --list
+          elif [ "${{ inputs.check_only }}" = "true" ]; then
             python post.py --check
           elif [ -n "${{ inputs.id }}" ]; then
             python post.py --id "${{ inputs.id }}"

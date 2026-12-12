@@ -112,6 +112,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--id", help="post this id now, e.g. D01 or X03")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--list", action="store_true", help="print the account's recent posts")
     a = ap.parse_args()
     if not TOKEN:
         raise SystemExit("THREADS_TOKEN secret is missing")
@@ -120,6 +121,11 @@ def main():
     uid = me["id"]
     print(f"Account: @{me['username']} ({uid})")
     if a.check:
+        return
+    if a.list:
+        res = call("GET", f"{uid}/threads", fields="id,timestamp,permalink,text", limit=30)
+        for t in res.get("data", []):
+            print(t.get("timestamp"), t.get("permalink"), (t.get("text") or "").replace("\n", " ")[:50])
         return
 
     sched = json.load(open(os.path.join(HERE, "schedule.json"), encoding="utf-8"))
@@ -136,11 +142,13 @@ def main():
         if due[0]["id"] in posted:
             raise SystemExit(f"{a.id} already posted ({posted[due[0]['id']].get('permalink')}); refusing to post twice.")
     else:
-        today, hm = now.date().isoformat(), now.strftime("%H:%M")
-        due = [p for p in posts if p["date"] == today and p["time"] != "manual"
-               and hm >= p["time"] and p["id"] not in posted]
+        # GitHub cron can run hours late (even past midnight), so a post stays due
+        # for 12h after its time instead of only on its own date.
+        sched_at = lambda p: dt.datetime.fromisoformat(f"{p['date']}T{p['time']}").replace(tzinfo=HKT)
+        due = [p for p in posts if p["time"] != "manual" and p["id"] not in posted
+               and dt.timedelta(0) <= now - sched_at(p) <= dt.timedelta(hours=12)]
         # extra (X..) posts are skipped if GitHub runs more than 3h late, so they never pile onto the evening post
-        late = lambda p: (now - dt.datetime.fromisoformat(f"{p['date']}T{p['time']}").replace(tzinfo=HKT)) > dt.timedelta(hours=3)
+        late = lambda p: (now - sched_at(p)) > dt.timedelta(hours=3)
         for p in [p for p in due if p["id"].startswith("X") and late(p)]:
             print(f"Skipping {p['id']}: more than 3h late")
         due = [p for p in due if not (p["id"].startswith("X") and late(p))]
@@ -149,7 +157,7 @@ def main():
         return
 
     errors = []
-    for p in sorted(due, key=lambda p: p["time"]):
+    for p in sorted(due, key=lambda p: (p["date"], p["time"])):
         if p.get("media") and not MEDIA_BASE:
             raise SystemExit("MEDIA_BASE_URL is missing")
         try:

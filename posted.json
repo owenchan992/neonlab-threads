@@ -54,5 +54,14 @@
     "posted_at": "2026-12-12T13:36+08:00",
     "type": "debate_poll",
     "date": "2026-12-12"
+  },
+  "D05": {
+    "post_id": null,
+    "reply_id": null,
+    "permalink": "https://www.threads.com/@neonlab_hk/post/DgppW-km42l",
+    "posted_at": "2026-12-07T22:29+08:00",
+    "type": "poll_meaning",
+    "date": "2026-12-07",
+    "note": "post went out; first-comment poll failed (option too long)"
   }
 }

@@ -18,6 +18,10 @@ on:
         description: "Only check the token"
         type: boolean
         default: false
+      list_only:
+        description: "Only list the account's recent posts"
+        type: boolean
+        default: false
 
 concurrency:
   group: threads-post
@@ -39,7 +43,9 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/main/media
         run: |
-          if [ "${{ inputs.check_only }}" = "true" ]; then
+          if [ "${{ inputs.list_only }}" = "true" ]; then
+            python post.py --list
+          elif [ "${{ inputs.check_only }}" = "true" ]; then
             python post.py --check
           elif [ -n "${{ inputs.id }}" ]; then
             python post.py --id "${{ inputs.id }}"

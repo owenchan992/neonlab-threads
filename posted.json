@@ -63,5 +63,13 @@
     "type": "poll_meaning",
     "date": "2026-12-07",
     "note": "post went out; first-comment poll failed (option too long)"
+  },
+  "D10": {
+    "post_id": "18135825349704345",
+    "reply_id": null,
+    "permalink": "https://www.threads.com/@neonlab_hk/post/Dg2UDvLkSzw",
+    "posted_at": "2026-12-12T20:33+08:00",
+    "type": "tag_friend",
+    "date": "2026-12-12"
   }
 }

@@ -1,6 +1,6 @@
 # 霓虹研究所 Threads 自動發佈
 
-- 每日 post（id `D01`–`D12`）：晚上 8:30 / 9:00pm（香港時間）；試水 post（id `X01`…）：中午 12:30pm。
+- 由 15 Dec 起：平日晚上 7:00pm、週末下晝 3:00pm（香港時間）出 post。Insights 顯示 viewers 最活躍係平日 5–8pm、週末 2–5pm。之前嘅 post 係 8:30 / 9:00pm 同中午 12:30pm 出。
 - GitHub cron 可能遲 5–30 分鐘；每個 id 只會出一次（記錄喺 `posted.json`，連 type 方便之後比較）。試水 post 遲過 3 個鐘就跳過。
 - 出錯 GitHub 會 email 通知 repo 擁有人。
 - 手動出某個 post：Actions › Threads daily post › Run workflow › id 填例如 `X03`。

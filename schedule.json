@@ -1,5 +1,5 @@
 {
- "_note": "time = 香港時間。media 檔名喺 media/ 入面。poll 只可以放喺純文字 post，所以投票會用第一個留言出。Day 11/12 預設用 B（測驗未上線）；測驗上線就將 variant 改做 A。 extras（id X..）係試水 post，中午 12:30 出，type 用嚟 15 Dec 比較邊類最好。",
+ "_note": "time = 香港時間。media 檔名喺 media/ 入面。poll 只可以放喺純文字 post，所以投票會用第一個留言出。Day 11/12 預設用 B（測驗未上線）；測驗上線就將 variant 改做 A。 extras（id X..）係試水 post。由 15 Dec 起平日 7pm、週末 3pm 出（viewers 最活躍：平日 5–8pm、週末 2–5pm），type 用嚟 15 Dec 比較邊類最好。",
  "quiz_live": false,
  "posts": [
   {
@@ -84,28 +84,28 @@
   {
    "day": 7,
    "date": "2026-12-16",
-   "time": "12:30",
-   "topic": "車仔麵",
+   "time": "19:00",
+   "topic": "香港",
    "media": [
     "d07.png"
    ],
    "text": "（純屬虛構，唔係講任何一間舖頭）\n一碗車仔麵 $98，你會用邊四個字形容？👇",
    "type": "price_joke",
    "id": "D07",
-   "note": "補出（原本冇出到）"
+   "note": "補出（原本冇出到）；改期：平日 7pm／週末 3pm（14 Dec reach 分析）"
   },
   {
    "day": 8,
    "date": "2026-12-15",
-   "time": "12:30",
-   "topic": "歇後語",
+   "time": "19:00",
+   "topic": "廣東話",
    "media": [
     "d08.png"
    ],
    "text": "唔准 Google 😏 答案聽日喺留言公佈。\n你屋企邊個最鍾意講歇後語？",
    "type": "riddle",
    "id": "D08",
-   "note": "補出（原本冇出到）"
+   "note": "補出（原本冇出到）；改期：平日 7pm／週末 3pm（14 Dec reach 分析）"
   },
   {
    "day": 9,
@@ -199,9 +199,9 @@
   {
    "id": "X01",
    "type": "debate_poll",
-   "date": "2026-12-05",
-   "time": "12:30",
-   "topic": "茶餐廳",
+   "date": "2026-12-17",
+   "time": "19:00",
+   "topic": "香港",
    "text": "凍檸茶你點叫？🍋\n研究所想搵出香港人嘅標準答案，投完留言講你點解 👇",
    "poll": [
     "正常甜",
@@ -209,25 +209,28 @@
     "走甜",
     "少冰多檸"
    ],
-   "day": 0
+   "day": 0,
+   "note": "改期：平日 7pm／週末 3pm（14 Dec reach 分析）"
   },
   {
    "id": "X02",
    "type": "fill_blank",
-   "date": "2026-12-06",
-   "time": "12:30",
-   "topic": "茶餐廳",
+   "date": "2026-12-20",
+   "time": "15:00",
+   "topic": "香港",
    "text": "茶餐廳最難頂嘅一句說話係：「＿＿＿＿」\n我先嚟：「搭枱呀靚仔！」\n你呢？👇",
-   "day": 0
+   "day": 0,
+   "note": "改期：平日 7pm／週末 3pm（14 Dec reach 分析）"
   },
   {
    "id": "X03",
    "type": "then_vs_now",
-   "date": "2026-12-08",
-   "time": "12:30",
-   "topic": "懷舊",
+   "date": "2026-12-18",
+   "time": "19:00",
+   "topic": "香港",
    "text": "90 年代 vs 而家 🔬\n士多 → 7 仔\nBB 機 → WhatsApp\n錄影帶舖 → Netflix\n你仲諗到邊個？幫我哋補完張表 👇",
-   "day": 0
+   "day": 0,
+   "note": "改期：平日 7pm／週末 3pm（14 Dec reach 分析）"
   },
   {
    "id": "X04",
@@ -263,11 +266,12 @@
   {
    "id": "X06",
    "type": "neon_sign_memory",
-   "date": "2026-12-14",
-   "time": "12:30",
-   "topic": "霓虹燈",
+   "date": "2026-12-19",
+   "time": "15:00",
+   "topic": "香港",
    "text": "霓虹研究所招牌調查 🔬\n你屋企附近有冇一個招牌，舖頭關咗你都仲記得？\n留言講舖名同地區，我哋幫你記低 👇",
-   "day": 0
+   "day": 0,
+   "note": "改期：平日 7pm／週末 3pm（14 Dec reach 分析）"
   }
  ]
 }

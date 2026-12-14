@@ -66,7 +66,16 @@ def media_item(uid, name, carousel):
 
 
 def publish(uid, creation_id):
-    return call("POST", f"{uid}/threads_publish", creation_id=creation_id)["id"]
+    # Threads sometimes answers publish with a 500 "unknown error"; retry the same
+    # container (a container can only be published once, so this can't double-post).
+    for attempt in range(4):
+        try:
+            return call("POST", f"{uid}/threads_publish", creation_id=creation_id)["id"]
+        except SystemExit as e:
+            if "API error 5" not in str(e) or attempt == 3:
+                raise
+            print(f"  publish got a server error, retrying in {30 * (attempt + 1)}s: {e}")
+            time.sleep(30 * (attempt + 1))
 
 
 def post_entry(uid, p):

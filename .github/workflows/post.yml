@@ -4,9 +4,12 @@ on:
   schedule:
     # GitHub cron is UTC and can run late; each post id is only ever posted once (posted.json).
     # Public repo = Actions minutes are free. ~23 short runs/day (~700 min/month) even if made private stays under the 2,000 free minutes.
-    - cron: "*/10 4 * * *"          # 12:00–12:50 HKT every 10 min (lunch test posts)
+    - cron: "*/10 4 * * *"          # 12:00–12:50 HKT every 10 min (lunch posts, if any)
     - cron: "0 5 * * *"             # 13:00 HKT
-    - cron: "*/10 12,13 * * *"      # 20:00–21:50 HKT every 10 min (daily posts)
+    - cron: "*/10 7 * * 0,6"        # 15:00–15:50 HKT every 10 min, Sat/Sun (weekend 3pm posts)
+    - cron: "0,30 8 * * 0,6"        # 16:00 / 16:30 HKT weekend backup
+    - cron: "*/10 11,12 * * *"      # 19:00–20:50 HKT every 10 min (weekday 7pm posts)
+    - cron: "0 13 * * *"            # 21:00 HKT backup
     - cron: "0,30 14 * * *"         # 22:00 / 22:30 HKT backup
     - cron: "0 15 * * *"            # 23:00 HKT backup
     - cron: "0 16,18 * * *"         # 00:00 / 02:00 HKT late backups (GitHub cron often runs hours late)

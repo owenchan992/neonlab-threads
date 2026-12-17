@@ -111,5 +111,13 @@
     "posted_at": "2026-12-16T22:59+08:00",
     "type": "price_joke",
     "date": "2026-12-16"
+  },
+  "X01": {
+    "post_id": "18098456510695016",
+    "reply_id": null,
+    "permalink": "https://www.threads.com/@neonlab_hk/post/DhDD3SDG8lK",
+    "posted_at": "2026-12-17T19:22+08:00",
+    "type": "debate_poll",
+    "date": "2026-12-17"
   }
 }
